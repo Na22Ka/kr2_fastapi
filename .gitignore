@@ -1,0 +1,9 @@
+echo "venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+cookies.txt
+*.log
+.DS_Store
+Thumbs.db" > .gitignore
