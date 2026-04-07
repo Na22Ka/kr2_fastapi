@@ -37,7 +37,6 @@ sample_products = [sample_product_1, sample_product_2, sample_product_3, sample_
 
 
 def get_product_by_id(product_id: int):
-    """Поиск товара по ID"""
     for product in sample_products:
         if product["product_id"] == product_id:
             return product
@@ -45,7 +44,6 @@ def get_product_by_id(product_id: int):
 
 
 def search_products(keyword: str, category: str = None, limit: int = 10):
-    """Поиск товаров по ключевому слову и категории"""
     results = []
     keyword_lower = keyword.lower()
     

@@ -17,10 +17,6 @@ VALID_USERS = {
 
 
 def create_session_token(user_id: str, timestamp: int = None) -> str:
-    """
-    Задание 5.3 - Создание session_token в формате <user_id>.<timestamp>.<signature>
-    itsdangerous сам добавляет подпись
-    """
     if timestamp is None:
         timestamp = int(datetime.now(timezone.utc).timestamp())
     
@@ -31,10 +27,6 @@ def create_session_token(user_id: str, timestamp: int = None) -> str:
 
 
 def verify_session_token(token: str) -> Optional[Tuple[str, int]]:
-    """
-    Задание 5.3 - Проверка session_token
-    Возвращает (user_id, timestamp) если валиден, иначе None
-    """
     try:
         verified_data = serializer.loads(token, salt=SALT, max_age=None)
         
@@ -52,10 +44,6 @@ def verify_session_token(token: str) -> Optional[Tuple[str, int]]:
 
 
 def check_session_and_update(request: Request, response: Response) -> Tuple[str, bool]:
-    """
-    Задание 5.3 - Проверка сессии и обновление при необходимости
-    Возвращает (user_id, should_update) или вызывает HTTPException
-    """
     session_token = request.cookies.get("session_token")
     
     if not session_token:
@@ -78,7 +66,6 @@ def check_session_and_update(request: Request, response: Response) -> Tuple[str,
 
 
 def update_session_cookie(response: Response, user_id: str):
-    """Обновление cookie сессии"""
     current_time = int(datetime.now(timezone.utc).timestamp())
     new_token = create_session_token(user_id, current_time)
     response.set_cookie(
@@ -92,7 +79,6 @@ def update_session_cookie(response: Response, user_id: str):
 
 
 def authenticate_user(username: str, password: str) -> Optional[str]:
-    """Аутентификация пользователя"""
     if username in VALID_USERS and VALID_USERS[username]["password"] == password:
         return str(VALID_USERS[username]["user_id"])
     return None

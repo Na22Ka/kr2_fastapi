@@ -1,4 +1,4 @@
-echo "venv/
+venv/
 __pycache__/
 *.pyc
 .vscode/
@@ -6,4 +6,4 @@ __pycache__/
 cookies.txt
 *.log
 .DS_Store
-Thumbs.db" > .gitignore
+Thumbs.db

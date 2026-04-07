@@ -1,5 +1,4 @@
 from fastapi import FastAPI, HTTPException, Request, Response, Depends, Header
-from fastapi.responses import JSONResponse
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -16,20 +15,12 @@ app = FastAPI(title="FastAPI Control Work #2", description="Решение ко�
 # Задание 3.1 
 @app.post("/create_user")
 async def create_user(user: UserCreate):
-    """
-    Создание пользователя с валидацией данных
-    POST /create_user
-    """
     return user.model_dump()
 
 
 # Задание 3.2 
 @app.get("/product/{product_id}")
 async def get_product(product_id: int):
-    """
-    Получение информации о товаре по ID
-    GET /product/{product_id}
-    """
     product = get_product_by_id(product_id)
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
@@ -42,10 +33,6 @@ async def search_products_endpoint(
     category: Optional[str] = None,
     limit: int = 10
 ):
-    """
-    Поиск товаров по ключевому слову и категории
-    GET /products/search?keyword=phone&category=Electronics&limit=5
-    """
     if limit < 1:
         limit = 10
     if limit > 100:
@@ -58,10 +45,6 @@ async def search_products_endpoint(
 # Задания 5.1, 5.2, 5.3 
 @app.post("/login")
 async def login(login_data: LoginRequest, response: Response):
-    """
-    Аутентификация и установка session_token cookie
-    POST /login
-    """
     user_id = authenticate_user(login_data.username, login_data.password)
     
     if user_id is None:
@@ -84,10 +67,6 @@ async def login(login_data: LoginRequest, response: Response):
 
 @app.get("/user")
 async def get_user(request: Request, response: Response):
-    """
-    Защищенный маршрут - получение информации о пользователе
-    Задание 5.1, 5.2, 5.3
-    """
     user_id, should_update = check_session_and_update(request, response)
     
     if should_update:
@@ -104,9 +83,6 @@ async def get_user(request: Request, response: Response):
 
 @app.get("/profile")
 async def get_profile(request: Request, response: Response):
-    """
-    Альтернативный защищенный маршрут для задания 5.2 и 5.3
-    """
     user_id, should_update = check_session_and_update(request, response)
     
     if should_update:
@@ -135,9 +111,7 @@ async def get_headers_legacy(
     user_agent: Optional[str] = Header(None, alias="User-Agent"),
     accept_language: Optional[str] = Header(None, alias="Accept-Language")
 ):
-    """
-    Задание 5.4 - Работа с заголовками напрямую
-    """
+    
     if user_agent is None:
         raise HTTPException(status_code=400, detail="User-Agent header is required")
     
@@ -158,10 +132,6 @@ async def get_headers_legacy(
 # Задание 5.5 
 @app.get("/headers")
 async def get_headers(headers: CommonHeaders = Depends()):
-    """
-    Задание 5.5 - Использование модели CommonHeaders
-    GET /headers
-    """
     return {
         "User-Agent": headers.user_agent,
         "Accept-Language": headers.accept_language
@@ -170,10 +140,6 @@ async def get_headers(headers: CommonHeaders = Depends()):
 
 @app.get("/info")
 async def get_info(response: Response, headers: CommonHeaders = Depends()):
-    """
-    Задание 5.5 - Расширенный ответ с заголовком X-Server-Time
-    GET /info
-    """
     current_time = datetime.now(timezone.utc).isoformat()
     response.headers["X-Server-Time"] = current_time
     
